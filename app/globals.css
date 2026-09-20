@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #0A0A0A;
+    color: #FFFFFF;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #0A0A0A; }
+  ::-webkit-scrollbar-thumb { background: #2E2E2E; border-radius: 2px; }
+}
+
+@layer components {
+  /* Primary yellow button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl
+           bg-yellow text-white font-semibold text-sm
+           hover:bg-yellow-600 transition-all duration-200 cursor-pointer
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Outline button */
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl
+           border border-white/20 text-white font-semibold text-sm bg-transparent
+           hover:bg-white/5 transition-all duration-200 cursor-pointer;
+  }
+
+  /* Dark card */
+  .ds-card {
+    @apply bg-dark-200 rounded-2xl border border-white/5;
+  }
+
+  /* Input field */
+  .ds-input {
+    @apply w-full bg-dark-400 border border-white/10 rounded-xl
+           px-4 py-3 text-sm text-white placeholder-white/30
+           focus:outline-none focus:border-yellow/60 focus:ring-1 focus:ring-yellow/30
+           transition-all duration-200;
+  }
+
+  /* Feature tag pill */
+  .feature-tag {
+    @apply text-xs px-3 py-1 rounded-full bg-dark-500 text-white/60 font-medium;
+  }
+
+  /* Popular badge */
+  .popular-badge {
+    @apply text-xs px-3 py-1 rounded-full border border-white/20 text-white/70 font-medium;
+  }
+
+  /* Category tag */
+  .category-tag {
+    @apply text-xs font-semibold uppercase tracking-wider;
+  }
+
+  /* Slot availability bar */
+  .slot-bar-bg {
+    @apply h-1.5 w-full bg-dark-500 rounded-full overflow-hidden;
+  }
+  .slot-bar-fill {
+    @apply h-full rounded-full transition-all duration-500;
+  }
+
+  /* Section label */
+  .section-number {
+    @apply text-6xl font-black text-white/5 select-none;
+  }
+}
+
+/* ── Carousel ─────────────────────────────────────── */
+.carousel-wrapper {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+}
+.carousel-track {
+  display: flex;
+  width: max-content;
+  animation: carousel 40s linear infinite;
+}
+.carousel-track:hover { animation-play-state: paused; }
+
+@keyframes carousel {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── Platform logo card (carousel) ─────────────────── */
+.logo-card {
+  flex-shrink: 0;
+  width: 156px;
+  height: 104px;
+  margin: 0 8px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #161616;
+  border: 1px solid rgba(255,255,255,0.06);
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.logo-card:hover {
+  transform: scale(1.05);
+  border-color: rgba(201,162,39,0.4);
+  box-shadow: 0 8px 32px rgba(201,162,39,0.1);
+}
+
+/* ── Decorative blobs on auth pages ─────────────────── */
+.auth-blob {
+  position: absolute;
+  border-radius: 40px;
+  background: #1A1A1A;
+  pointer-events: none;
+}
+
+/* ── Stagger animations ─────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.anim { animation: fadeUp 0.5s ease forwards; opacity: 0; }
+.d1 { animation-delay: 0.05s; }
+.d2 { animation-delay: 0.12s; }
+.d3 { animation-delay: 0.20s; }
+.d4 { animation-delay: 0.28s; }
+.d5 { animation-delay: 0.36s; }
+.d6 { animation-delay: 0.44s; }
+
+/* ── Modal overlay ──────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 999;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+.modal-box {
+  background: #161616;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: modalIn 0.25s ease;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── FAQ ────────────────────────────────────────────── */
+.faq-body {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.35s ease;
+}
+.faq-body.open { max-height: 300px; }
+
+/* ── Hero decorative squares ────────────────────────── */
+.hero-sq {
+  position: absolute;
+  border-radius: 20px;
+  background: #1A1A1A;
+  pointer-events: none;
+}
+
+/* ── Dashboard sidebar ──────────────────────────────── */
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.sidebar-link:hover {
+  background: rgba(255,255,255,0.05);
+  color: rgba(255,255,255,0.9);
+}
+.sidebar-link.active {
+  background: rgba(201,162,39,0.1);
+  color: #C9A227;
+}
